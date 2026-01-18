@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Assistente de Investimentos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="./sytle.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <h1>📊 Ricardo Finanças</h1>
+  <button id="toggleTheme">☀️ Light</button>
+</header>
+
+<section class="dashboard" id="resumo"></section>
+
+<section class="charts-row">
+  <div class="card">
+    <h3>Distribuição por Área</h3>
+    <canvas id="graficoArea"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Lucro por Setor</h3>
+    <canvas id="graficoSetor"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Preço em Tempo Real</h3>
+    <canvas id="graficoTempoReal"></canvas>
+
+    <div class="controls">
+      <select id="ativoSelect">
+        <option value="PETR4">PETR4</option>
+        <option value="ITUB4">ITUB4</option>
+        <option value="BBAS3">BBAS3</option>
+        <option value="ABEV3">ABEV3</option>
+      </select>
+
+      <input id="alertaPreco" type="number" placeholder="Preço alvo">
+      <button id="btnAlerta">Criar alerta</button>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h3>📈 Gráfico Profissional (Candlestick)</h3>
+  <div id="tradingview_chart"></div>
+</section>
+
+<section class="card">
+  <h3>📋 Carteira</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ativo</th>
+        <th>Área</th>
+        <th>Setor</th>
+        <th>Investido</th>
+        <th>Atual</th>
+        <th>Lucro</th>
+        <th>%</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
